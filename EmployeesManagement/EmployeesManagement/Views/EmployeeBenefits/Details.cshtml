@@ -1,0 +1,26 @@
+﻿@model EmployeesManagement.Models.EmployeeBenefit
+
+@{
+    ViewData["Title"] = "Benefit Details";
+}
+
+<h2>@ViewData["Title"]</h2>
+<hr />
+
+<div>
+    <h4>Employee Benefit</h4>
+    <hr />
+    <p><strong>Employee:</strong> @Model.Employee.FullName</p>
+    <p><strong>Benefit Type:</strong> @Model.BenefitType</p>
+    <p><strong>Description:</strong> @Model.Description</p>
+    <p><strong>Start Date:</strong> @Model.StartDate.ToShortDateString()</p>
+    <p><strong>End Date:</strong> @Model.EndDate?.ToShortDateString() ?? "N/A"</p>
+    <p><strong>Activity:</strong> @Model.WellnessActivity</p>
+    <p><strong>Active:</strong> @(Model.IsActive ? "Yes" : "No")</p>
+</div>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a> |
+    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Delete</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</p>

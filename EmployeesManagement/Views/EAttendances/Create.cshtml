@@ -1,0 +1,65 @@
+﻿@model EmployeesManagement.Models.EAttendance
+@using Microsoft.AspNetCore.Mvc.Controllers
+
+@{
+    ViewData["Title"] = "Create";
+    var actionName = ((ControllerActionDescriptor)ViewContext.ActionDescriptor).ActionName;
+}
+
+<h1>Create Attendance</h1>
+
+<h4>EAttendance</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="EmployeeId" class="control-label"></label>
+                <select asp-for="EmployeeId" class="form-control" asp-items="ViewBag.EmployeeId">
+                    <option value="">-- Select Employee --</option>
+                </select>
+                <span asp-validation-for="EmployeeId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Date" class="control-label"></label>
+                <input asp-for="Date" class="form-control" type="date" />
+                <span asp-validation-for="Date" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="InTime" class="control-label"></label>
+                <input asp-for="InTime" class="form-control" type="time" />
+                <span asp-validation-for="InTime" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="OutTime" class="control-label"></label>
+                <input asp-for="OutTime" class="form-control" type="time" />
+                <span asp-validation-for="OutTime" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IsPresent" class="control-label">Present?</label>
+                <select asp-for="IsPresent" class="form-control">
+                    <option value="true">Yes</option>
+                    <option value="false">No - Absent</option>
+                </select>
+                <span asp-validation-for="IsPresent" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Create" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

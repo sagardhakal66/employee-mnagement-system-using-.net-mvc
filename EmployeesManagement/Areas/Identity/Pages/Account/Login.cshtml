@@ -1,0 +1,101 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Employees Management System - Login</title>
+
+    <!-- Google Font -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700&display=fallback">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="~/AdminLTE/plugins/fontawesome-free/css/all.min.css">
+
+    <!-- iCheck Bootstrap -->
+    <link rel="stylesheet" href="~/AdminLTE/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+
+    <!-- AdminLTE Theme -->
+    <link rel="stylesheet" href="~/AdminLTE/dist/css/adminlte.min.css">
+</head>
+<body class="hold-transition login-page" style="background: linear-gradient(to right, #3b8d99, #6b7c93); font-family: 'Source Sans Pro', sans-serif;">
+
+    <div class="login-box" style="max-width: 400px; width: 100%; margin: 5% auto; background-color: #ffffff; padding: 0; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+        <div class="card card-outline card-primary shadow" style="margin: 0; border-radius: 10px;">
+            <div class="card-header text-center" style="background-color: #007bff; color: white; border-radius: 10px 10px 0 0;">
+                <a href="#" class="h1" style="font-weight: bold; font-size: 36px; letter-spacing: 2px;">SHRMIS</a>
+            </div>
+            <div class="card-body" style="padding: 30px;">
+                <p class="login-box-msg" style="font-size: 18px; color: #555;">Sign in to start your session</p>
+
+                <form method="post" id="account">
+                    <div class="input-group mb-4">
+                        <input asp-for="Input.Email" class="form-control" placeholder="Email Address" autocomplete="username" style="border-radius: 50px; padding: 12px 15px;" />
+                        <div class="input-group-append">
+                            <div class="input-group-text" style="background-color: #007bff; border: none; border-radius: 0 50px 50px 0;"><span class="fas fa-envelope"></span></div>
+                        </div>
+                    </div>
+                    <span asp-validation-for="Input.Email" class="text-danger d-block mb-3"></span>
+
+                    <div class="input-group mb-4">
+                        <input asp-for="Input.Password" type="password" class="form-control" placeholder="Password" autocomplete="current-password" style="border-radius: 50px; padding: 12px 15px;" />
+                        <div class="input-group-append">
+                            <div class="input-group-text" style="background-color: #007bff; border: none; border-radius: 0 50px 50px 0;"><span class="fas fa-lock"></span></div>
+                        </div>
+                    </div>
+                    <span asp-validation-for="Input.Password" class="text-danger d-block mb-3"></span>
+
+                    <div class="row align-items-center mb-4">
+                        <div class="col-8">
+                            <div class="icheck-primary" style="color: #555;">
+                                <input asp-for="Input.RememberMe" id="rememberMe" />
+                                <label for="rememberMe" style="font-size: 14px;">Remember Me</label>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <button type="submit" class="btn btn-primary btn-block"
+                                    style="border-radius: 50px; padding: 12px 20px; font-size: 18px; font-weight: bold;
+                                   background: linear-gradient(45deg, #007bff, #0056b3); border: none; color: white;
+                                   box-shadow: 0 4px 12px rgba(0, 123, 255, 0.5); transition: all 0.3s ease;"
+                                    onmouseover="this.style.background='linear-gradient(45deg, #0056b3, #003d80)'; this.style.boxShadow='0 6px 15px rgba(0, 91, 179, 0.6)'"
+                                    onmouseout="this.style.background='linear-gradient(45deg, #007bff, #0056b3)'; this.style.boxShadow='0 4px 12px rgba(0, 123, 255, 0.5)'">
+                                Sign In
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="text-center mt-4">
+                    <a id="forgot-password" asp-page="./ForgotPassword"
+                       style="color: navy; font-size: 16px; text-decoration: none; font-weight: bold; padding: 5px 0; display: inline-block;"
+                       onmouseover="this.style.color='#1a237e'"
+                       onmouseout="this.style.color='navy'">
+                        Forgot your password?
+                    </a><br />
+
+                    <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl"
+                       style="margin-top: 10px; color: red; font-size: 16px; text-decoration: none; font-weight: bold;
+                              padding: 8px 16px; display: inline-block; background-color: #ffe6e6; border-radius: 30px;
+                              transition: all 0.3s ease;"
+                       onmouseover="this.style.backgroundColor='#ffcccc'; this.style.color='#a30000'"
+                       onmouseout="this.style.backgroundColor='#ffe6e6'; this.style.color='red'">
+                        Register as a new user
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/AdminLTE/plugins/jquery/jquery.min.js"></script>
+    <script src="~/AdminLTE/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/AdminLTE/dist/js/adminlte.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+</body>
+</html>

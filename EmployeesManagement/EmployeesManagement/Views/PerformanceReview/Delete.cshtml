@@ -1,0 +1,14 @@
+﻿@model EmployeesManagement.Models.PerformanceReview
+@{
+    ViewData["Title"] = "Delete Review";
+}
+<h1>Delete Review</h1>
+<h3>Are you sure?</h3>
+<div>
+    <h4>@Model.EmployeeName (@Model.ReviewDate.ToString("yyyy-MM-dd"))</h4>
+</div>
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

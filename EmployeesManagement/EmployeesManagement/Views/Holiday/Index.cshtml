@@ -1,0 +1,45 @@
+﻿@model List<EmployeesManagement.Models.Holiday>
+@{
+    ViewData["Title"] = "Holiday Calendar";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="mb-3">
+    <a class="btn btn-primary" asp-action="Create">Add New Holiday</a>
+</div>
+
+<form method="post" asp-action="ImportFromExcel" enctype="multipart/form-data" class="mb-3">
+    <div class="form-group">
+        <input type="file" name="file" class="form-control-file" />
+        <button type="submit" class="btn btn-success mt-2">Import from Excel</button>
+        <a class="btn btn-info mt-2" asp-action="ExportToExcel">Export to Excel</a>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead class="thead-dark">
+        <tr>
+            <th>Holiday Name</th>
+            <th>Date</th>
+            <th>Region</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var holiday in Model)
+        {
+            <tr>
+                <td>@holiday.HolidayName</td>
+                <td>@holiday.Date.ToString("yyyy-MM-dd")</td>
+                <td>@holiday.Region</td>
+                <td>@holiday.Description</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@holiday.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@holiday.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

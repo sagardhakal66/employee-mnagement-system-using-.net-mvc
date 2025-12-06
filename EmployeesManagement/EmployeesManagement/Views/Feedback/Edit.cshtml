@@ -1,0 +1,29 @@
+﻿@model EmployeesManagement.Models.Feedback
+@{
+    ViewData["Title"] = "Edit Feedback";
+}
+<h1>Edit Feedback</h1>
+<form asp-action="Edit">
+    <input type="hidden" asp-for="Id" />
+    <div class="form-group">
+        <label asp-for="ReviewerName"></label>
+        <input asp-for="ReviewerName" class="form-control" />
+        <span asp-validation-for="ReviewerName" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="EmployeeName"></label>
+        <input asp-for="EmployeeName" class="form-control" />
+        <span asp-validation-for="EmployeeName" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Comments"></label>
+        <textarea asp-for="Comments" class="form-control"></textarea>
+        <span asp-validation-for="Comments" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="FeedbackDate"></label>
+        <input asp-for="FeedbackDate" type="date" class="form-control" />
+        <span asp-validation-for="FeedbackDate" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>

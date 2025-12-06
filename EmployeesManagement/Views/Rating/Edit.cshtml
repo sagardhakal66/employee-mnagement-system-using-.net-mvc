@@ -1,0 +1,24 @@
+﻿@model EmployeesManagement.Models.Rating
+@{
+    ViewData["Title"] = "Edit Rating";
+}
+<h1>Edit Rating</h1>
+<form asp-action="Edit">
+    <input type="hidden" asp-for="Id" />
+    <div class="form-group">
+        <label asp-for="EmployeeName"></label>
+        <input asp-for="EmployeeName" class="form-control" />
+        <span asp-validation-for="EmployeeName" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Criteria"></label>
+        <input asp-for="Criteria" class="form-control" />
+        <span asp-validation-for="Criteria" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Score"></label>
+        <input asp-for="Score" type="number" min="1" max="5" class="form-control" />
+        <span asp-validation-for="Score" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>

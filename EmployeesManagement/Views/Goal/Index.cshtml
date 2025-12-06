@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Goal>
+
+@{
+    ViewData["Title"] = "Goal List";
+}
+
+<h1>Goals</h1>
+
+<p>
+    <a href="@Url.Action("Create", "Goal")" class="btn btn-success">Create New Goal</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var goal in Model)
+        {
+            <tr>
+                <td>@goal.Title</td>
+                <td>@goal.Description</td>
+                <td>@goal.Status</td>
+                <td>@goal.StartDate.ToString("yyyy-MM-dd")</td>
+                <td>@goal.EndDate.ToString("yyyy-MM-dd")</td>
+                <td>
+                    <a href="@Url.Action("Details", "Goal", new { id = goal.Id })" class="btn btn-info">Details</a>
+                    <a href="@Url.Action("Edit", "Goal", new { id = goal.Id })" class="btn btn-primary">Edit</a>
+                    <a href="@Url.Action("Delete", "Goal", new { id = goal.Id })" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

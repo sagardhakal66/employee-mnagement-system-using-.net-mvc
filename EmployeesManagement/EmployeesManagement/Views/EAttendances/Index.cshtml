@@ -1,0 +1,40 @@
+﻿@model IEnumerable<EmployeesManagement.Models.EAttendance>
+
+@{
+    ViewData["Title"] = "Attendance List";
+}
+
+<h2>Attendance List</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Employee</th>
+            <th>Date</th>
+            <th>In Time</th>
+            <th>Out Time</th>
+            <th>Present</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Employee?.FullName</td>
+                <td>@item.Date.ToString("yyyy-MM-dd")</td>
+                <td>@(item.InTime.HasValue ? item.InTime.Value.ToString(@"hh\:mm") : "N/A")</td>
+                <td>@(item.OutTime.HasValue ? item.OutTime.Value.ToString(@"hh\:mm") : "N/A")</td>
+                <td>@(item.IsPresent ? "Yes" : "No - Absent")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

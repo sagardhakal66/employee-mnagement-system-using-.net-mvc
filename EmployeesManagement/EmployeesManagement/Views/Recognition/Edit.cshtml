@@ -1,0 +1,42 @@
+﻿@model EmployeesManagement.Models.Recognition
+
+@{
+    ViewData["Title"] = "Edit Recognition";
+}
+
+<h2>Edit Recognition</h2>
+
+<form asp-action="Edit">
+    <div class="form-group">
+        <label asp-for="EmployeeId" class="control-label">Employee</label>
+        <select asp-for="EmployeeId" class="form-control" asp-items="ViewBag.EmployeeId"></select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="NominationType" class="control-label"></label>
+        <input asp-for="NominationType" class="form-control" />
+        <span asp-validation-for="NominationType" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="RewardPoints" class="control-label"></label>
+        <input asp-for="RewardPoints" class="form-control" />
+        <span asp-validation-for="RewardPoints" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Reason" class="control-label"></label>
+        <textarea asp-for="Reason" class="form-control"></textarea>
+        <span asp-validation-for="Reason" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="NominationDate" class="control-label"></label>
+        <input asp-for="NominationDate" class="form-control" type="date" />
+        <span asp-validation-for="NominationDate" class="text-danger"></span>
+    </div>
+
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

@@ -1,0 +1,35 @@
+﻿@model EmployeesManagement.Models.EAttendance
+
+@{
+    ViewData["Title"] = "Attendance Details";
+}
+
+<h2>Attendance Details</h2>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">Employee</dt>
+        <dd class="col-sm-10">@Model.Employee?.FullName</dd>
+
+        <dt class="col-sm-2">Date</dt>
+        <dd class="col-sm-10">@Model.Date.ToShortDateString()</dd>
+
+        <dt class="col-sm-2">In Time</dt>
+        <dd class="col-sm-10">
+            @(Model.InTime.HasValue ? Model.InTime.Value.ToString(@"hh\:mm") : "N/A")
+        </dd>
+
+        <dt class="col-sm-2">Out Time</dt>
+        <dd class="col-sm-10">
+            @(Model.OutTime.HasValue ? Model.OutTime.Value.ToString(@"hh\:mm") : "N/A")
+        </dd>
+
+        <dt class="col-sm-2">Present</dt>
+        <dd class="col-sm-10">@Model.IsPresent ? "Yes" : "No - Absent"</dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

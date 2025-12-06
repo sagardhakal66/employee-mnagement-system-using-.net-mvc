@@ -1,0 +1,28 @@
+﻿@model EmployeesManagement.Models.Asset
+@{
+    ViewData["Title"] = "Create Asset";
+}
+<h2>Create Asset</h2>
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label>Asset Name</label>
+        <input asp-for="AssetName" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Asset Type</label>
+        <input asp-for="AssetType" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Serial Number</label>
+        <input asp-for="SerialNumber" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Purchase Date</label>
+        <input asp-for="PurchaseDate" type="date" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Description</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+    <button type="submit" class="btn btn-success mt-2">Save</button>
+</form>

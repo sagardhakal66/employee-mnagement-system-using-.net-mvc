@@ -1,0 +1,44 @@
+﻿@model EmployeesManagement.Models.Recognition
+
+@{
+    ViewData["Title"] = "Add New Recognition";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="NominationType"></label>
+        <input asp-for="NominationType" class="form-control" />
+        <span asp-validation-for="NominationType" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="EmployeeId"></label>
+        <select asp-for="EmployeeId" class="form-control" asp-items="ViewBag.Employees">
+            <option value="">Select Employee</option>
+        </select>
+        <span asp-validation-for="EmployeeId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="RewardPoints"></label>
+        <input asp-for="RewardPoints" class="form-control" type="number" min="1" />
+        <span asp-validation-for="RewardPoints" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Reason"></label>
+        <textarea asp-for="Reason" class="form-control"></textarea>
+        <span asp-validation-for="Reason" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="NominationDate"></label>
+        <input asp-for="NominationDate" class="form-control" type="date" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+        <span asp-validation-for="NominationDate" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Create</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

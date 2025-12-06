@@ -1,0 +1,32 @@
+﻿@model EmployeesManagement.Models.Recognition
+
+@{
+    ViewData["Title"] = "Recognition Details";
+}
+
+<h2>Recognition Details</h2>
+
+<div class="card">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Employee</dt>
+            <dd class="col-sm-9">@Model.Employee?.FullName ?? "No Employee"</dd>
+
+            <dt class="col-sm-3">Nomination Type</dt>
+            <dd class="col-sm-9">@Model.NominationType</dd>
+
+            <dt class="col-sm-3">Reward Points</dt>
+            <dd class="col-sm-9">@Model.RewardPoints</dd>
+
+            <dt class="col-sm-3">Reason</dt>
+            <dd class="col-sm-9">@Model.Reason</dd>
+
+            <dt class="col-sm-3">Nomination Date</dt>
+            <dd class="col-sm-9">@Model.NominationDate.ToShortDateString()</dd>
+        </dl>
+    </div>
+    <div class="card-footer">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>

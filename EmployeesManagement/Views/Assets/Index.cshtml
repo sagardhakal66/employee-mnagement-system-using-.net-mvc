@@ -1,0 +1,29 @@
+﻿@model IEnumerable<EmployeesManagement.Models.Asset>
+@{
+    ViewData["Title"] = "Assets";
+}
+<h2>Assets</h2>
+<a class="btn btn-primary" asp-action="Create">Add New Asset</a>
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Serial</th>
+            <th>Purchase Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.AssetName</td>
+                <td>@item.AssetType</td>
+                <td>@item.Status</td>
+                <td>@item.SerialNumber</td>
+                <td>@item.PurchaseDate.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+</table>

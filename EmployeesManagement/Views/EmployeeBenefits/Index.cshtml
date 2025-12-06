@@ -1,0 +1,41 @@
+﻿@model IEnumerable<EmployeesManagement.Models.EmployeeBenefit>
+
+@{
+    ViewData["Title"] = "Employee Benefits";
+}
+
+<h2>@ViewData["Title"]</h2>
+<p><a asp-action="Create" class="btn btn-primary">Add New Benefit</a></p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Employee</th>
+            <th>Benefit Type</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Active</th>
+            <th>Activity</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Employee.FullName</td>
+                <td>@item.BenefitType</td>
+                <td>@item.StartDate.ToShortDateString()</td>
+                <td>@item.EndDate?.ToShortDateString()</td>
+                <td>@item.IsActive</td>
+                <td>@item.WellnessActivity</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" style="color: #007bff; font-weight: bold; text-decoration: none; padding: 5px 10px; border: 1px solid #007bff; border-radius: 4px; background-color: #f8f9fa;">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id" style="color: #28a745; font-weight: bold; text-decoration: none; padding: 5px 10px; border: 1px solid #28a745; border-radius: 4px; background-color: #f8f9fa;">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id" style="color: #dc3545; font-weight: bold; text-decoration: none; padding: 5px 10px; border: 1px solid #dc3545; border-radius: 4px; background-color: #f8f9fa;" onclick="return confirm('Are you sure you want to delete this item?');">Delete</a>
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>

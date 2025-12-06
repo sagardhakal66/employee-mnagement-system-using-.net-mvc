@@ -1,0 +1,79 @@
+﻿@model IEnumerable<EmployeesManagement.Models.Recognition>
+
+@{
+    ViewData["Title"] = "Recognition List";
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary"><i class="fa fa-plus"></i> Add New Recognition</a>
+</p>
+
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Employee Recognition List</h3>
+    </div>
+    <div class="card-body">
+        <table id="example1" class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>
+                        Employee
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.First().NominationType)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.First().RewardPoints)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.First().Reason)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.First().NominationDate)
+                    </th>
+                    <th>Details</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @if (item.Employee != null)
+                            {
+                                @item.Employee.FullName
+                            }
+                            else
+                            {
+                                <span>No Employee</span>
+                            }
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.NominationType)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.RewardPoints)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Reason)
+                        </td>
+                        <td>
+                            @item.NominationDate.ToShortDateString()
+                        </td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-warning"><i class="fa fa-eye"></i> View</a>
+                        </td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-primary"><i class="fa fa-wrench"></i> Edit</a>
+                        </td>
+                        <td>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger"><i class="fa fa-trash"></i> Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

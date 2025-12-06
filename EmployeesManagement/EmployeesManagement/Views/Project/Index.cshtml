@@ -1,0 +1,51 @@
+﻿@model IEnumerable<EmployeesManagement.Models.Project>
+
+@{
+    ViewData["Title"] = "Project List";
+}
+
+<h2 class="mb-3">Projects</h2>
+
+<a asp-action="Create" class="btn btn-success mb-3">➕ Create New Project</a>
+
+<table class="table table-bordered table-striped">
+    <thead style="background: linear-gradient(to right, #343a40, #495057); color: white; font-weight: 600; text-align: center;">
+        <tr>
+            <th style="padding: 12px;">📁 Name</th>
+            <th style="padding: 12px;">📝 Description</th>
+            <th style="padding: 12px;">📅 Start Date</th>
+            <th style="padding: 12px;">📅 End Date</th>
+            <th style="padding: 12px;">✅ Tasks</th>
+            <th style="padding: 12px;">⚙️ Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Description</td>
+                <td>@item.StartDate.ToString("yyyy-MM-dd")</td>
+                <td>@item.EndDate.ToString("yyyy-MM-dd")</td>
+                <td style="text-align: center;">
+                    @if (item.ProjectTasks?.Any() == true)
+                    {
+                        <span class="badge bg-primary rounded-pill" title="Click to view tasks">
+                            📋 @item.ProjectTasks.Count() Task(s)
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="text-muted" title="No tasks assigned">No Tasks</span>
+                    }
+                </td>
+
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary btn-sm">🔍 View</a>
+                    <a asp-controller="ProjectTask" asp-action="Create" asp-route-projectId="@item.Id" class="btn btn-info btn-sm">📝 Add Task</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

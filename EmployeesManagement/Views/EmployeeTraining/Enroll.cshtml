@@ -1,0 +1,11 @@
+﻿@model EmployeeTraining
+
+<form asp-action="Enroll" method="post">
+    <label>Employee:</label>
+    <select asp-for="EmployeeId" asp-items="ViewBag.Employees" class="form-control"></select>
+
+    <label>Training Program:</label>
+    <select asp-for="TrainingProgramId" asp-items="ViewBag.Programs" class="form-control"></select>
+
+    <button type="submit" class="btn btn-success">Enroll</button>
+</form>

@@ -1,0 +1,43 @@
+﻿@model IEnumerable<EmployeeTraining>
+
+<h2>Employee Training</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Employee</th>
+            <th>Training Program</th>
+            <th>Completion Status</th>
+            <th>Certificate</th>
+            <th>Actions</th> <!-- Added Actions column -->
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Employee.FullName</td>
+                <td>@item.TrainingProgram.Title</td>
+                <td>@item.IsCompleted ? "Completed" : "In Progress"</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.CertificatePath))
+                    {
+                        <a href="@item.CertificatePath" target="_blank">View Certificate</a>
+                    }
+                    else
+                    {
+                        <span>No Certificate</span>
+                    }
+                </td>
+                <td>
+                    @if (string.IsNullOrEmpty(item.CertificatePath))
+                    {
+                        <a href="@Url.Action("UploadCertificate", "EmployeeTraining", new { id = item.Id })" class="btn btn-secondary">Upload Certificate</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a class="btn btn-primary" href="@Url.Action("Enroll", "EmployeeTraining")">Enroll New Employee</a>

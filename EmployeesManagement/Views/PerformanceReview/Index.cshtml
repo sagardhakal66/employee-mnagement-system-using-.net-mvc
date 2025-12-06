@@ -1,0 +1,31 @@
+﻿@model IEnumerable<EmployeesManagement.Models.PerformanceReview>
+@{
+    ViewData["Title"] = "Performance Reviews";
+}
+<h1>Performance Reviews</h1>
+<p><a asp-action="Create" class="btn btn-success">Create New Review</a></p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>EmployeeName</th>
+            <th>ReviewDate</th>
+            <th>Rating</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.EmployeeName</td>
+                <td>@item.ReviewDate.ToString("yyyy-MM-dd")</td>
+                <td>@item.Rating</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info">Details</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-primary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

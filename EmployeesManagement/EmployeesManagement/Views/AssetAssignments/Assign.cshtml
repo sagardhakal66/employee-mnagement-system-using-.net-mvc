@@ -1,0 +1,39 @@
+﻿@model EmployeesManagement.Models.AssetAssignment
+
+@{
+    ViewData["Title"] = "Assign Asset";
+}
+
+<h2 class="mb-4">Assign Asset</h2>
+
+<form asp-action="Assign" method="post">
+    <div class="form-group mb-3">
+        <label asp-for="EmployeeId" class="form-label">Employee</label>
+        <select asp-for="EmployeeId" class="form-control" asp-items="@(new SelectList(ViewBag.Employees, "Id", "FullName"))">
+            <option value="">-- Select Employee --</option>
+        </select>
+        <span asp-validation-for="EmployeeId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="AssetId" class="form-label">Asset</label>
+        <select asp-for="AssetId" class="form-control" asp-items="@(new SelectList(ViewBag.Assets, "Id", "AssetName"))">
+            <option value="">-- Select Asset --</option>
+        </select>
+        <span asp-validation-for="AssetId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Remarks" class="form-label">Remarks</label>
+        <textarea asp-for="Remarks" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Remarks" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Assign</button>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

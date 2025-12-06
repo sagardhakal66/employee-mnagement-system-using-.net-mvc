@@ -1,0 +1,36 @@
+﻿@model EmployeesManagement.Models.Recognition
+
+@{
+    ViewData["Title"] = "Delete Recognition";
+}
+
+<h2>Delete Recognition</h2>
+
+<h4>Are you sure you want to delete this?</h4>
+<div class="card">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Employee</dt>
+            <dd class="col-sm-9">@Model.Employee?.FullName</dd>
+
+            <dt class="col-sm-3">Nomination Type</dt>
+            <dd class="col-sm-9">@Model.NominationType</dd>
+
+            <dt class="col-sm-3">Reward Points</dt>
+            <dd class="col-sm-9">@Model.RewardPoints</dd>
+
+            <dt class="col-sm-3">Reason</dt>
+            <dd class="col-sm-9">@Model.Reason</dd>
+
+            <dt class="col-sm-3">Nomination Date</dt>
+            <dd class="col-sm-9">@Model.NominationDate.ToShortDateString()</dd>
+        </dl>
+    </div>
+    <div class="card-footer">
+        <form asp-action="DeleteConfirmed">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Delete</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

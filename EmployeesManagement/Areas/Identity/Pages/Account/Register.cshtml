@@ -1,0 +1,57 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<h1 class="text-center text-primary" style="font-family: 'Arial', sans-serif; font-weight: bold;">@ViewData["Title"]</h1>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <form asp-route-returnUrl="@Model.ReturnUrl" method="post" class="shadow-lg p-4 mb-5 bg-white rounded">
+            <h2 class="text-center mb-4" style="color: #007bff;">Create a new account.</h2>
+            <hr />
+
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Input.Email" class="form-label" style="font-weight: bold; color: #555;"></label>
+                <input asp-for="Input.Email" class="form-control form-control-lg" autocomplete="username" aria-required="true" placeholder="Enter your email" style="border-radius: 10px;" />
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Input.Password" class="form-label" style="font-weight: bold; color: #555;"></label>
+                <input asp-for="Input.Password" class="form-control form-control-lg" autocomplete="new-password" aria-required="true" placeholder="Enter your password" style="border-radius: 10px;" />
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Input.ConfirmPassword" class="form-label" style="font-weight: bold; color: #555;"></label>
+                <input asp-for="Input.ConfirmPassword" class="form-control form-control-lg" autocomplete="new-password" aria-required="true" placeholder="Confirm your password" style="border-radius: 10px;" />
+                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <div class="d-grid gap-2 mb-4">
+                <button type="submit" class="btn btn-primary btn-lg" style="font-weight: bold; border-radius: 50px;">Register</button>
+            </div>
+
+            <div class="text-center" style="margin-top: 30px; font-size: 16px; color: #333; font-weight: 500;">
+                <p style="margin-bottom: 0;">
+                    Already have an account?
+                    <a href="@Url.Page("/Account/Login")"
+                       style="color: #007bff; text-decoration: none; font-weight: bold; padding-left: 5px; transition: color 0.3s ease;"
+                       onmouseover="this.style.color='#0056b3'"
+                       onmouseout="this.style.color='#007bff'">
+                        Go back to Login
+                    </a>
+                </p>
+            </div>
+           
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

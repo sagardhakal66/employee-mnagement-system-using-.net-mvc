@@ -1,0 +1,42 @@
+﻿@model EmployeesManagement.Models.EAttendance
+
+@{
+    ViewData["Title"] = "Edit Attendance";
+}
+
+<h2>Edit Attendance</h2>
+
+<form asp-action="Edit">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="EmployeeId" class="control-label"></label>
+        <select asp-for="EmployeeId" class="form-control" asp-items="ViewBag.EmployeeId"></select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Date" class="control-label"></label>
+        <input asp-for="Date" class="form-control" type="date" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="InTime" class="control-label"></label>
+        <input asp-for="InTime" class="form-control" type="time" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="OutTime" class="control-label"></label>
+        <input asp-for="OutTime" class="form-control" type="time" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="IsPresent" class="control-label"></label>
+        <select asp-for="IsPresent" class="form-control">
+            <option value="true" selected="@Model.IsPresent">Yes</option>
+            <option value="false" selected="@(!Model.IsPresent)">No</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
